@@ -1,5 +1,3 @@
-#SumProduct algorithm
-
 ## Problem
 Given joint probability distribution of _n_ discrete random variables:
 
