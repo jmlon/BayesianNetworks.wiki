@@ -45,7 +45,7 @@ The maximum probability as a function of the state of the variable is the sum of
 
 
 ## Algorithm complexity
-The factor graph is a undirected, connected, acyclic graph, thus it has exactly _n-1_ edges (_n_ the number of nodes).
+When the factor graph is a polytree, it has exactly _n-1_ edges (being _n_ the number of nodes).
 The message passing algorithm sends exactly two messages through each link, one in each direction, hence the total number of messages is _2(n-1)_. For these reason, the total number of messages exchanged is linear on the number of nodes of the factor graph.
 
 
