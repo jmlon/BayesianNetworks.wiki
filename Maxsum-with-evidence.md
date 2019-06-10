@@ -1,5 +1,3 @@
-# Maxsum with Evidence
-
 ## The problem
 Given joint probability distribution of _n_ discrete random variables:
 
