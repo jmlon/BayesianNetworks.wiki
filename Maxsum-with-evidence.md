@@ -16,9 +16,9 @@ we are interested in finding the state that maximizes the distribution with the 
 ## The algorithm
 To solve the problem, we start by representing the joint probability distribution (JPD) as a [factor graph](https://en.wikipedia.org/wiki/Factor_graph). In the factor graph we have two kinds of nodes: _Variable nodes_ represent the random variables in the joint probability distribution and _factor nodes_ correspond to the factors resulting from the factorization of the JPD.
 
-The *Maxsum* algorithm is a message passing algorithm which starts at a leaf node and propagates messages to all other nodes. A _leaf node_ is a degree one node, such that it does not depend on the state of other variables in the graph. Thus, any _leaf_ can be used for starting the message passing process. As a matter of fact, the algorithm works for any polytre by having all the leafs sending messages to their neighbors. As messages arrive, internal nodes can determine if they have all the necessary messages to compute the output message to their neighbors and so on.
+The *Maxsum* algorithm is a message passing algorithm which starts at a leaf node and propagates messages to all other nodes. A _leaf node_ is a degree one node, such that it does not depend on the state of other variables in the graph. Thus, any _leaf_ can be used for starting the message passing process. As a matter of fact, the algorithm works for any polytre by having all the leaves sending messages to their neighbors. As messages arrive, internal nodes can determine if they have all the necessary messages to compute the output message to their neighbors and so on.
 
-The algorithm is implemented as a breath-first search, starting from the leafs and then discovering neighbor nodes. Discovered neighbors are added to a queue of "to visit" nodes. When visited, the node checks if it has received the messages it needs to compute messages to its neighbors, and if so, computes and sends the messages.
+The algorithm is implemented as a breath-first search, starting from the leaves and then discovering neighbor nodes. Discovered neighbors are added to a queue of "to visit" nodes. When visited, the node checks if it has received the messages it needs to compute messages to its neighbors, and if so, computes and sends the messages.
 
 ### Initialization
 Find the set of degree one nodes -> leaf nodes  
