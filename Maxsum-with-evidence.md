@@ -16,13 +16,13 @@ we are interested in finding the state that maximizes the distribution with the 
 ## The algorithm
 To solve the problem, we start by representing the joint probability distribution (JPD) as a [factor graph](https://en.wikipedia.org/wiki/Factor_graph). In the factor graph we have two kinds of nodes: _Variable nodes_ represent the random variables in the joint probability distribution and _factor nodes_ correspond to the factors resulting from the factorization of the JPD.
 
-The *Maxsum* algorithm is a message passing algorithm which starts at a root node and propagates messages to all other nodes. A _root node_ is a degree one node, such that it does not depend on the state of other variables in the graph. Thus, any _root_ can be used for starting the message passing process. As a matter of fact, all the roots have to send messages to their neighbors. As messages arrive, internal nodes can determine if they have all the necessary messages to compute the output message to their neighbors and so on.
+The *Maxsum* algorithm is a message passing algorithm which starts at a leaf node and propagates messages to all other nodes. A _leaf node_ is a degree one node, such that it does not depend on the state of other variables in the graph. Thus, any _leaf_ can be used for starting the message passing process. As a matter of fact, the algorithm works for any polytre by having all the leafs sending messages to their neighbors. As messages arrive, internal nodes can determine if they have all the necessary messages to compute the output message to their neighbors and so on.
 
-The algorithm is implemented as a breath-first search, starting from the roots and then discovering neighbor nodes. Discovered neighbors are added to a queue of "to visit" nodes. When visited, the node checks if it has received the messages it needs to compute messages to its neighbors, and if so, computes and sends the messages.
+The algorithm is implemented as a breath-first search, starting from the leafs and then discovering neighbor nodes. Discovered neighbors are added to a queue of "to visit" nodes. When visited, the node checks if it has received the messages it needs to compute messages to its neighbors, and if so, computes and sends the messages.
 
 ### Initialization
-Find the set of degree one nodes -> root nodes  
-Compute messages for root nodes and deliver to neighbors. Assume _k_ is the dimensionality of variable _x_.  
+Find the set of degree one nodes -> leaf nodes  
+Compute messages for leaf nodes and deliver to neighbors. Assume _k_ is the dimensionality of variable _x_.  
 Message from a factor node (![image](https://user-images.githubusercontent.com/959716/58972134-792cfb00-8782-11e9-8a8f-2bebf4db6b20.png) vector):
 <a href="https://www.codecogs.com/eqnedit.php?latex=\mu_{f\rightarrow&space;x}(x)&space;=&space;\ln&space;f(x)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\mu_{f\rightarrow&space;x}(x)&space;=&space;\ln&space;f(x)" title="\mu_{f\rightarrow x}(x) = \ln f(x)" /></a>  
 Message from unobserved variable: ![image](https://user-images.githubusercontent.com/959716/58972134-792cfb00-8782-11e9-8a8f-2bebf4db6b20.png) zeros vector  
